@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasmalaii ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+html{scroll-behavior:smooth;}
+
+body{
+background:#000;
+color:#fff;
+overflow-x:hidden;
+}
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('cover.jpeg');
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:3rem;
+margin-bottom:10px;
+}
+
+.hero h2{
+font-size:1.8rem;
+color:#FFD54F;
+}
+
+.hero p{
+margin-top:15px;
+max-width:600px;
+}
+
+.btn{
+margin-top:30px;
+padding:14px 35px;
+border:none;
+border-radius:50px;
+background:#FFD54F;
+color:#000;
+font-weight:bold;
+cursor:pointer;
+font-size:1rem;
+}
+
+.section{
+padding:70px 20px;
+}
+
+.title{
+text-align:center;
+font-size:2rem;
+margin-bottom:30px;
+color:#FFD54F;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+max-width:1100px;
+margin:auto;
+}
+
+.card{
+background:#111;
+padding:10px;
+border-radius:20px;
+}
+
+.card img{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.caption{
+text-align:center;
+margin-top:10px;
+}
+
+.message{
+max-width:850px;
+margin:auto;
+background:#111;
+padding:30px;
+border-radius:20px;
+line-height:1.9;
+}
+
+.likes{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin-top:20px;
+}
+
+.like{
+background:#111;
+padding:15px 20px;
+border-radius:15px;
+font-size:1.1rem;
+}
+
+.final{
+max-width:900px;
+margin:auto;
+background:#111;
+padding:40px;
+border-radius:20px;
+text-align:center;
+}
+
+.final h2{
+color:#FFD54F;
+margin-bottom:20px;
+}
+
+.heart,.flower{
+position:fixed;
+bottom:-30px;
+pointer-events:none;
+animation:float  7s  linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.popup-box{
+background:#111;
+padding:30px;
+border-radius:20px;
+text-align:center;
+max-width:400px;
+border:2px solid #FFD54F;
+}
+
+.popup-box h2{
+color:#FFD54F;
+margin-bottom:15px;
+}
+
+.popup-btn{
+margin:10px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.yes{
+background:#FFD54F;
+color:#000;
+}
+
+.no{
+background:#333;
+color:#fff;
+}
+
+.progress-box{
+max-width:800px;
+margin:20px auto;
+}
+
+.bar{
+background:#222;
+border-radius:30px;
+overflow:hidden;
+margin:15px 0;
+}
+
+.fill{
+height:25px;
+width:0;
+background:#FFD54F;
+transition:2s;
+text-align:right;
+padding-right:10px;
+color:#000;
+font-weight:bold;
+}
+
+.badges{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin-top:25px;
+}
+
+.badge{
+background:#111;
+padding:15px 20px;
+border-radius:15px;
+transition:.3s;
+}
+
+.badge:hover{
+transform:scale(1.08);
+}
+
+.secret-btn{
+margin-top:30px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:#FFD54F;
+font-weight:bold;
+cursor:pointer;
+}
+
+.secret-result{
+display:none;
+margin-top:25px;
+line-height:2;
+}
+.access-message{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#111;
+border:2px solid #FFD54F;
+padding:25px 35px;
+border-radius:20px;
+text-align:center;
+z-index:10000;
+font-size:1.1rem;
+display:none;
+max-width:350px;
+box-shadow:0 0 20px rgba(255,213,79,.4);
+}
+</style>
+</head>
+
+<body>
+<div class="popup" id="popup">
+
+<div class="popup-box">
+
+<h2>⚠️ Warning</h2>
+
+<p>
+This website contains dangerously high levels of Ankita's cuteness.
+Proceed at your own risk 😎
+</p>
+
+<button class="popup-btn yes" onclick="closePopup()">
+😎 Continue Anyway
+</button>
+
+<button class="popup-btn no" onclick="scared()">
+😭 I'm Scared
+</button>
+
+</div>
+
+</div>
+<div class="access-message" id="accessMessage">
+
+<h3 style="color:#FFD54F;margin-bottom:10px;">
+✨ Access Granted ✨
+</h3>
+
+<p>
+I know you are smart 😎<br>
+and you believe in me ❤️<br><br>
+
+So you clicked on<br>
+Continue Anyway 🌻
+</p>
+
+</div>
+<section class="hero">
+<h1>Happy Best Friend Day ❤️</h1>
+<h2>Rasmalaii 🌻</h2>
+<p>
+A small surprise for Ankita ✨
+</p>
+
+<a href="#memories">
+<button class="btn">Open Surprise 💖</button>
+</a>
+</section>
+
+<section id="memories" class="section">
+<h2 class="title">Hello Rasmalaii ❤️</h2>
+
+<div class="gallery">
+
+<div class="card">
+<img src="photo01.jpeg">
+<div class="caption">Our First Memory ❤️</div>
+</div>
+
+<div class="card">
+<img src="photo2.jpeg">
+</div>
+<div class="card">
+<img src="photo1.jpeg">
+</div>
+
+<div class="card">
+<img src="photo3.jpeg">
+</div>
+
+<div class="card">
+<img src="photo4.jpeg">
+</div>
+
+<div class="card">
+<img src="photo5.jpeg">
+</div>
+
+<div class="card">
+<img src="photo6.jpeg">
+</div>
+<div class="card">
+<img src="photo7.jpeg">
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<h2 class="title">For Rasmalaii 💌</h2>
+
+<div class="message">
+
+Dear Rasmalaii ❤️
+
+Some people become friends,
+and some become memories that stay.
+
+Thank you for the laughs,
+the random conversations,
+the chaos,
+and all the moments that somehow became special.
+
+This little page is just a small reminder
+that you are appreciated more than you know.
+
+Happy Best Friend Day Ankita 🌻
+
+— Atul
+
+</div>
+</section>
+
+<section class="section">
+<h2 class="title">Things Ankita Likes ✨</h2>
+
+<div class="likes">
+<div class="like">🌻 Sunflower</div>
+<div class="like">🍦 Ice Cream</div>
+<div class="like">🍫 KitKat</div>
+<div class="like">🥞 Dosa</div>
+<div class="like">🏎️ Yellow Lamborghini</div>
+</div>
+</section>
+<section class="section">
+
+<h2 class="title">Ankita Meter 📊</h2>
+
+<div class="progress-box">
+
+<p>🌻 Sunflower Lover</p>
+<div class="bar">
+<div class="fill" id="bar1">1000%</div>
+</div>
+
+<p>🍦 Ice Cream Addiction</p>
+<div class="bar">
+<div class="fill" id="bar2">1000%</div>
+</div>
+
+<p>🥞 Dosa Enthusiasm</p>
+<div class="bar">
+<div class="fill" id="bar3">900%</div>
+</div>
+
+<p>✨ Cuteness</p>
+<div class="bar">
+<div class="fill" id="bar4">♾️%</div>
+</div>
+
+<p>🗣️ Yaping with cute voicepack</p>
+<div class="bar">
+<div class="fill" id="bar5">500%</div>
+</div>
+
+
+
+
+
+</div>
+
+</section>
+<section class="section">
+
+<h2 class="title">Achievement Badges 🏆</h2>
+
+<div class="badges">
+
+<div class="badge">🏆 Sunflower Queen</div>
+
+<div class="badge">🏆 Ice Cream Expert</div>
+
+<div class="badge">🏆 Dosa Champion</div>
+
+<div class="badge">🏆 KitKat Collector</div>
+
+<div class="badge">🏆 Yellow Lambo Dreamer</div>
+
+<div class="badge">🏆 Certified Cutie</div>
+
+<div class="badge">🏆 Smile Generator</div>
+
+</div>
+
+</section>
+
+<section class="section">
+<div class="final">
+
+<h2>One Last Thing... ❤️</h2>
+
+<p style="line-height:2">
+
+Sunflowers remind me of your smile 🌻
+
+Ice cream reminds me of your sweetness 🍦
+
+KitKat reminds me of our random moments 🍫
+
+And a yellow Lamborghini reminds me
+that you somehow make ordinary things memorable 🏎️
+
+<br><br>
+
+No matter how many photos are here,
+
+the best memory is still the person in them.
+
+<br><br>
+
+❤️ Ankita ❤️
+
+<br><br>
+
+Thank You Rasmalaii 🌻
+
+</p>
+
+</div>
+</section>
+
+<script>
+
+function heart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(20+Math.random()*20)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),10000);
+}
+
+function flower(){
+let f=document.createElement("div");
+f.className="flower";
+f.innerHTML="🌻";
+f.style.left=Math.random()*100+"vw";
+f.style.fontSize=(20+Math.random()*20)+"px";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),10000);
+}
+
+setInterval(heart,800);
+setInterval(flower,1600);
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+document.getElementById("accessMessage").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("accessMessage").style.display="none";
+},5000);
+
+const emojis=[
+"🌻","❤️","✨","🍦","🍫",
+"💖","🌟","🥰","🎉","💛"
+];
+
+for(let i=0;i<120;i++){
+
+setTimeout(()=>{
+
+let e=document.createElement("div");
+
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+e.style.position="fixed";
+e.style.left=Math.random()*100+"vw";
+e.style.top=Math.random()*100+"vh";
+e.style.fontSize=(25+Math.random()*35)+"px";
+e.style.pointerEvents="none";
+e.style.zIndex="9999";
+
+document.body.appendChild(e);
+
+e.animate(
+[
+{transform:"scale(0.3)",opacity:0},
+{transform:"scale(1.3)",opacity:1},
+{transform:"translateY(-80px) scale(1)",opacity:0}
+],
+{
+duration:5000,
+easing:"ease-out"
+}
+);
+
+setTimeout(()=>{
+e.remove();
+},5000);
+
+},Math.random()*800);
+
+}
+
+}
+
+function scared(){
+
+const emojis = ["🤨","😭","😠","😤","😾"];
+
+for(let i=0;i<170;i++){
+
+setTimeout(()=>{
+
+let e=document.createElement("div");
+
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+e.style.position="fixed";
+e.style.left=Math.random()*100+"vw";
+e.style.top=Math.random()*100+"vh";
+e.style.fontSize=(25+Math.random()*35)+"px";
+e.style.pointerEvents="none";
+e.style.zIndex="10000";
+
+document.body.appendChild(e);
+
+e.animate(
+[
+{transform:"translateY(0px) scale(0.5)",opacity:0},
+{transform:"translateY(-40px) scale(1.2)",opacity:1},
+{transform:"translateY(-120px) scale(1)",opacity:0}
+],
+{
+duration:5000,
+easing:"ease-out"
+}
+);
+
+setTimeout(()=>{
+e.remove();
+},5000);
+
+},Math.random()*1000);
+
+}
+
+}
+window.onload=()=>{
+
+setTimeout(()=>{
+
+document.getElementById("bar1").style.width="100%";
+document.getElementById("bar2").style.width="100%";
+document.getElementById("bar3").style.width="100%";
+document.getElementById("bar4").style.width="100%";
+document.getElementById("bar5").style.width="100%";
+
+},500);
+
+}
+
+</script>
+
+</body>
+</html>
